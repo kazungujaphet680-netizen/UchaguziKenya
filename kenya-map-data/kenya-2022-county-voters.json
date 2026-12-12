@@ -1,0 +1,246 @@
+{
+  "dataset": "Kenya 2022 General Election registered voters by county",
+  "election_year": 2022,
+  "total_counties": 47,
+  "national_registered_voters_county_total": 22102532,
+  "source": "Kenya Gazette, 21 June 2022, Third Schedule: Registered Voters per County for the 2022 General Election; mirrored in Africa Check PDF.",
+  "source_url": "https://africacheck.org/sites/default/files/media/documents/2022-07/kenya_2022_elections-_voter_registration_data.pdf",
+  "note": "These are registered voter totals, not votes cast or turnout. County values sum to the 47-county register total; prison and diaspora registrations are not included in county totals.",
+  "counties": [
+    {
+      "county_code": "001",
+      "county": "Mombasa",
+      "registered_voters": 641913
+    },
+    {
+      "county_code": "002",
+      "county": "Kwale",
+      "registered_voters": 328253
+    },
+    {
+      "county_code": "003",
+      "county": "Kilifi",
+      "registered_voters": 588602
+    },
+    {
+      "county_code": "004",
+      "county": "Tana River",
+      "registered_voters": 141096
+    },
+    {
+      "county_code": "005",
+      "county": "Lamu",
+      "registered_voters": 81453
+    },
+    {
+      "county_code": "006",
+      "county": "Taita Taveta",
+      "registered_voters": 181827
+    },
+    {
+      "county_code": "007",
+      "county": "Garissa",
+      "registered_voters": 201473
+    },
+    {
+      "county_code": "008",
+      "county": "Wajir",
+      "registered_voters": 207758
+    },
+    {
+      "county_code": "009",
+      "county": "Mandera",
+      "registered_voters": 217030
+    },
+    {
+      "county_code": "010",
+      "county": "Marsabit",
+      "registered_voters": 166912
+    },
+    {
+      "county_code": "011",
+      "county": "Isiolo",
+      "registered_voters": 89504
+    },
+    {
+      "county_code": "012",
+      "county": "Meru",
+      "registered_voters": 772139
+    },
+    {
+      "county_code": "013",
+      "county": "Tharaka-Nithi",
+      "registered_voters": 231932
+    },
+    {
+      "county_code": "014",
+      "county": "Embu",
+      "registered_voters": 334302
+    },
+    {
+      "county_code": "015",
+      "county": "Kitui",
+      "registered_voters": 532758
+    },
+    {
+      "county_code": "016",
+      "county": "Machakos",
+      "registered_voters": 687565
+    },
+    {
+      "county_code": "017",
+      "county": "Makueni",
+      "registered_voters": 479401
+    },
+    {
+      "county_code": "018",
+      "county": "Nyandarua",
+      "registered_voters": 361165
+    },
+    {
+      "county_code": "019",
+      "county": "Nyeri",
+      "registered_voters": 481632
+    },
+    {
+      "county_code": "020",
+      "county": "Kirinyaga",
+      "registered_voters": 376001
+    },
+    {
+      "county_code": "021",
+      "county": "Murang'a",
+      "registered_voters": 620929
+    },
+    {
+      "county_code": "022",
+      "county": "Kiambu",
+      "registered_voters": 1275008
+    },
+    {
+      "county_code": "023",
+      "county": "Turkana",
+      "registered_voters": 238528
+    },
+    {
+      "county_code": "024",
+      "county": "West Pokot",
+      "registered_voters": 220026
+    },
+    {
+      "county_code": "025",
+      "county": "Samburu",
+      "registered_voters": 100014
+    },
+    {
+      "county_code": "026",
+      "county": "Trans Nzoia",
+      "registered_voters": 398981
+    },
+    {
+      "county_code": "027",
+      "county": "Uasin Gishu",
+      "registered_voters": 506138
+    },
+    {
+      "county_code": "028",
+      "county": "Elgeyo-Marakwet",
+      "registered_voters": 213884
+    },
+    {
+      "county_code": "029",
+      "county": "Nandi",
+      "registered_voters": 406288
+    },
+    {
+      "county_code": "030",
+      "county": "Baringo",
+      "registered_voters": 281053
+    },
+    {
+      "county_code": "031",
+      "county": "Laikipia",
+      "registered_voters": 263012
+    },
+    {
+      "county_code": "032",
+      "county": "Nakuru",
+      "registered_voters": 1054856
+    },
+    {
+      "county_code": "033",
+      "county": "Narok",
+      "registered_voters": 398784
+    },
+    {
+      "county_code": "034",
+      "county": "Kajiado",
+      "registered_voters": 463273
+    },
+    {
+      "county_code": "035",
+      "county": "Kericho",
+      "registered_voters": 428067
+    },
+    {
+      "county_code": "036",
+      "county": "Bomet",
+      "registered_voters": 376985
+    },
+    {
+      "county_code": "037",
+      "county": "Kakamega",
+      "registered_voters": 844551
+    },
+    {
+      "county_code": "038",
+      "county": "Vihiga",
+      "registered_voters": 310043
+    },
+    {
+      "county_code": "039",
+      "county": "Bungoma",
+      "registered_voters": 646598
+    },
+    {
+      "county_code": "040",
+      "county": "Busia",
+      "registered_voters": 416756
+    },
+    {
+      "county_code": "041",
+      "county": "Siaya",
+      "registered_voters": 533595
+    },
+    {
+      "county_code": "042",
+      "county": "Kisumu",
+      "registered_voters": 606754
+    },
+    {
+      "county_code": "043",
+      "county": "Homa Bay",
+      "registered_voters": 551071
+    },
+    {
+      "county_code": "044",
+      "county": "Migori",
+      "registered_voters": 469019
+    },
+    {
+      "county_code": "045",
+      "county": "Kisii",
+      "registered_voters": 637010
+    },
+    {
+      "county_code": "046",
+      "county": "Nyamira",
+      "registered_voters": 323283
+    },
+    {
+      "county_code": "047",
+      "county": "Nairobi City",
+      "registered_voters": 2415310
+    }
+  ]
+}

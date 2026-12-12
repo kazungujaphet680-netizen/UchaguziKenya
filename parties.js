@@ -1,23 +1,73 @@
-// Political Party Search
 
-const partySearch = document.getElementById("partySearch");
+// UCHAGUZI KENYA - PARTY DIRECTORY
 
-const partyCards = document.querySelectorAll(".party-card");
+document.addEventListener("DOMContentLoaded", function () {
 
-partySearch.addEventListener("input", function () {
+    const container = document.getElementById("partiesContainer");
+    const search = document.getElementById("partySearch");
+    const noResults = document.getElementById("noResults");
 
-    const searchText = partySearch.value.toLowerCase();
+    if (!container || !search) {
+        console.error("Party directory elements missing.");
+        return;
+    }
 
-    partyCards.forEach(function (card) {
+    if (typeof politicalParties === "undefined") {
+        container.textContent = "Party database could not load.";
+        return;
+    }
 
-        const partyName = card.textContent.toLowerCase();
+    function displayParties(list) {
 
-        if (partyName.includes(searchText)) {
-            card.style.display = "block";
-        } else {
-            card.style.display = "none";
+        container.innerHTML = "";
+
+        list.forEach(party => {
+
+            const card = document.createElement("div");
+            card.className = "party-card";
+
+            const name = document.createElement("h2");
+            name.textContent = party.name;
+
+            const abbreviation = document.createElement("h3");
+            abbreviation.textContent = party.abbreviation;
+
+            const description = document.createElement("p");
+            description.textContent =
+                "Explore party history, leadership and electoral information.";
+
+            const status = document.createElement("span");
+            status.className = "party-status";
+            status.textContent = party.status;
+
+            card.append(name, abbreviation, description, status);
+
+            container.appendChild(card);
+
+        });
+
+        if (noResults) {
+            noResults.style.display =
+                list.length === 0 ? "block" : "none";
         }
+    }
 
-    });
+    function searchParties() {
+
+        const query = search.value.toLowerCase().trim();
+
+        const results = politicalParties.filter(party =>
+
+            party.name.toLowerCase().includes(query) ||
+            party.abbreviation.toLowerCase().includes(query)
+
+        );
+
+        displayParties(results);
+    }
+
+    displayParties(politicalParties);
+
+    search.addEventListener("input", searchParties);
 
 });

@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polling Stations | Uchaguzi Kenya</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #222;
+        }
+
+        header {
+            background: #006b3f;
+            color: white;
+            padding: 25px 6%;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 6%;
+            border-bottom: 4px solid #bb0000;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #006b3f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #bb0000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .intro, .filters, .results {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .intro p {
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #006b3f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        button:hover {
+            background: #004d2d;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card {
+            background: #eef7f1;
+            padding: 18px;
+            border-left: 5px solid #006b3f;
+            border-radius: 7px;
+        }
+
+        .summary-card strong {
+            display: block;
+            font-size: 24px;
+            margin-top: 8px;
+            color: #006b3f;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #006b3f;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f3f8f5;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #555;
+        }
+
+        footer {
+            background: #006b3f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 94%;
+            }
+
+            .intro, .filters, .results {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Uchaguzi Kenya</h1>
+    <p>Kenya Polling Stations Directory</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="map.html">Election Map</a>
+</nav>
+
+<main class="container">
+
+    <section class="intro">
+        <h2>Find a Polling Station</h2>
+
+        <p>
+            Search Kenya's polling station directory using county,
+            constituency and ward. The directory includes 2022
+            registered voter figures.
+        </p>
+    </section>
+
+    <section class="filters">
+
+        <h2>Location Filters</h2>
+
+        <div class="filter-grid">
+
+            <div>
+                <label for="county">Select County</label>
+
+                <select id="county">
+                    <option value="">Loading counties...</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="constituency">Select Constituency</label>
+
+                <select id="constituency" disabled>
+                    <option value="">Select county first</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="ward">Select Ward</label>
+
+                <select id="ward" disabled>
+                    <option value="">Select constituency first</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div style="margin-top:20px;">
+
+            <label for="search">Search Polling Station</label>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Enter polling station name..."
+            >
+
+        </div>
+
+        <button id="resetButton">Reset Filters</button>
+
+        <p id="message">Loading polling station data...</p>
+
+    </section>
+
+    <section class="results">
+
+        <h2>Polling Station Results</h2>
+
+        <div class="summary">
+
+            <div class="summary-card">
+                Polling Stations
+                <strong id="stationCount">0</strong>
+            </div>
+
+            <div class="summary-card">
+                Registered Voters (2022)
+                <strong id="voterCount">0</strong>
+            </div>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Polling Station</th>
+                        <th>Registration Centre</th>
+                        <th>Polling Station Code</th>
+                        <th>Registered Voters</th>
+                    </tr>
+                </thead>
+
+                <tbody id="stationTable">
+
+                    <tr>
+                        <td colspan="5">Loading data...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Uchaguzi Kenya | Election Information Portal</p>
+</footer>
+
+<script>
+
+let pollingStations = [];
+
+// OFFICIAL COUNTY NAMES AND CODES
+
+const countyNames = {
+    1: "Mombasa",
+    2: "Kwale",
+    3: "Kilifi",
+    4: "Tana River",
+    5: "Lamu",
+    6: "Taita Taveta",
+    7: "Garissa",
+    8: "Wajir",
+    9: "Mandera",
+    10: "Marsabit",
+    11: "Isiolo",
+    12: "Meru",
+    13: "Tharaka Nithi",
+    14: "Embu",
+    15: "Kitui",
+    16: "Machakos",
+    17: "Makueni",
+    18: "Nyandarua",
+    19: "Nyeri",
+    20: "Kirinyaga",
+    21: "Murang'a",
+    22: "Kiambu",
+    23: "Turkana",
+    24: "West Pokot",
+    25: "Samburu",
+    26: "Trans Nzoia",
+    27: "Uasin Gishu",
+    28: "Elgeyo Marakwet",
+    29: "Nandi",
+    30: "Baringo",
+    31: "Laikipia",
+    32: "Nakuru",
+    33: "Narok",
+    34: "Kajiado",
+    35: "Kericho",
+    36: "Bomet",
+    37: "Kakamega",
+    38: "Vihiga",
+    39: "Bungoma",
+    40: "Busia",
+    41: "Siaya",
+    42: "Kisumu",
+    43: "Homa Bay",
+    44: "Migori",
+    45: "Kisii",
+    46: "Nyamira",
+    47: "Nairobi"
+};
+
+// HTML ELEMENTS
+
+const countySelect = document.getElementById("county");
+const constituencySelect = document.getElementById("constituency");
+const wardSelect = document.getElementById("ward");
+const searchInput = document.getElementById("search");
+const stationTable = document.getElementById("stationTable");
+const message = document.getElementById("message");
+
+const stationCount = document.getElementById("stationCount");
+const voterCount = document.getElementById("voterCount");
+
+// FORMAT NUMBERS
+
+function number(value) {
+    return Number(value || 0).toLocaleString("en-KE");
+}
+
+// REMOVE DUPLICATES
+
+function unique(values) {
+
+    return [...new Set(values.filter(value =>
+        value !== null &&
+        value !== undefined &&
+        value !== ""
+    ))].sort((a, b) =>
+        String(a).localeCompare(
+            String(b),
+            undefined,
+            { numeric: true }
+        )
+    );
+
+}
+
+// LOAD POLLING STATIONS
+
+async function loadPollingStations() {
+
+    try {
+
+        const response = await fetch(
+            "kenya-map/kenya%20polling%20station2026.json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load polling station data.");
+        }
+
+        pollingStations = await response.json();
+
+        if (!Array.isArray(pollingStations)) {
+            throw new Error(
+                "The JSON file must contain a list of polling stations."
+            );
+        }
+
+        // Load county dropdown
+
+        loadCounties();
+
+        // CHECK IF A COUNTY WAS PASSED THROUGH THE URL
+
+        const params = new URLSearchParams(window.location.search);
+
+        const requestedCounty = params.get("county");
+
+        if (requestedCounty) {
+
+            const searchValue = requestedCounty.trim().toLowerCase();
+
+            // Match county name
+
+            const matchingCode = Object.keys(countyNames).find(code =>
+                countyNames[code].toLowerCase() === searchValue
+            );
+
+            if (matchingCode) {
+
+                countySelect.value = matchingCode;
+
+                loadConstituencies();
+
+            } else {
+
+                // Alternatively, match county code
+
+                const codeExists = pollingStations.some(item =>
+                    String(item.county_code) === requestedCounty
+                );
+
+                if (codeExists) {
+
+                    countySelect.value = requestedCounty;
+
+                    loadConstituencies();
+
+                }
+
+            }
+
+        }
+
+        // Display filtered records
+
+        filterStations();
+
+        message.textContent =
+            "Successfully loaded " +
+            number(pollingStations.length) +
+            " polling station records.";
+
+    } catch (error) {
+
+        console.error(error);
+
+        message.textContent =
+            "Error loading data. Check that your polling station JSON file is in the kenya-map folder.";
+
+        stationTable.innerHTML =
+            '<tr><td colspan="5">Unable to load polling station data.</td></tr>';
+
+    }
+
+}
+
+// LOAD COUNTIES
+
+function loadCounties() {
+
+    const counties = unique(
+        pollingStations.map(item => item.county_code)
+    );
+
+    countySelect.innerHTML =
+        '<option value="">All Counties</option>';
+
+    counties.forEach(code => {
+
+        const option = document.createElement("option");
+
+        option.value = code;
+
+        option.textContent =
+            countyNames[code] || "County " + code;
+
+        countySelect.appendChild(option);
+
+    });
+
+}
+
+// LOAD CONSTITUENCIES
+
+function loadConstituencies() {
+
+    const county = countySelect.value;
+
+    const records = county
+        ? pollingStations.filter(item =>
+            String(item.county_code) === county
+        )
+        : [];
+
+    const constituencies = unique(
+        records.map(item => item.constituency_code)
+    );
+
+    constituencySelect.innerHTML =
+        '<option value="">All Constituencies</option>';
+
+    constituencies.forEach(code => {
+
+        const option = document.createElement("option");
+
+        option.value = code;
+
+        option.textContent = "Constituency " + code;
+
+        constituencySelect.appendChild(option);
+
+    });
+
+    constituencySelect.disabled = !county;
+
+    loadWards();
+
+}
+
+// LOAD WARDS
+
+function loadWards() {
+
+    const county = countySelect.value;
+
+    const constituency = constituencySelect.value;
+
+    const records = pollingStations.filter(item =>
+        String(item.county_code) === county &&
+        String(item.constituency_code) === constituency
+    );
+
+    const wards = unique(
+        records.map(item => item.ward_code)
+    );
+
+    wardSelect.innerHTML =
+        '<option value="">All Wards</option>';
+
+    wards.forEach(code => {
+
+        const option = document.createElement("option");
+
+        option.value = code;
+
+        option.textContent = "Ward " + code;
+
+        wardSelect.appendChild(option);
+
+    });
+
+    wardSelect.disabled = !county || !constituency;
+
+    filterStations();
+
+}
+
+// FILTER POLLING STATIONS
+
+function filterStations() {
+
+    const county = countySelect.value;
+
+    const constituency = constituencySelect.value;
+
+    const ward = wardSelect.value;
+
+    const search = searchInput.value.toLowerCase().trim();
+
+    const filtered = pollingStations.filter(item => {
+
+        const matchesCounty =
+            !county ||
+            String(item.county_code) === county;
+
+        const matchesConstituency =
+            !constituency ||
+            String(item.constituency_code) === constituency;
+
+        const matchesWard =
+            !ward ||
+            String(item.ward_code) === ward;
+
+        const matchesSearch =
+            !search ||
+            String(item.name || "").toLowerCase().includes(search) ||
+            String(item.reg_centre_name || "").toLowerCase().includes(search);
+
+        return matchesCounty &&
+            matchesConstituency &&
+            matchesWard &&
+            matchesSearch;
+
+    });
+
+    displayStations(filtered);
+
+}
+
+// DISPLAY RESULTS
+
+function displayStations(records) {
+
+    stationTable.innerHTML = "";
+
+    stationCount.textContent = number(records.length);
+
+    const totalVoters = records.reduce((sum, item) =>
+        sum + Number(item.registered_voters_2022 || 0),
+        0
+    );
+
+    voterCount.textContent = number(totalVoters);
+
+    if (records.length === 0) {
+
+        stationTable.innerHTML =
+            '<tr><td colspan="5">No polling stations found.</td></tr>';
+
+        return;
+
+    }
+
+    records.forEach((item, index) => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            item.name,
+            item.reg_centre_name,
+            item.polling_station_code,
+            number(item.registered_voters_2022)
+        ];
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value ?? "";
+
+            row.appendChild(cell);
+
+        });
+
+        stationTable.appendChild(row);
+
+    });
+
+}
+
+// COUNTY CHANGE
+
+countySelect.addEventListener("change", () => {
+
+    loadConstituencies();
+
+    filterStations();
+
+});
+
+// CONSTITUENCY CHANGE
+
+constituencySelect.addEventListener("change", loadWards);
+
+// WARD CHANGE
+
+wardSelect.addEventListener("change", filterStations);
+
+// SEARCH
+
+searchInput.addEventListener("input", filterStations);
+
+// RESET FILTERS
+
+document.getElementById("resetButton").addEventListener("click", () => {
+
+    countySelect.value = "";
+
+    constituencySelect.innerHTML =
+        '<option value="">Select county first</option>';
+
+    constituencySelect.disabled = true;
+
+    wardSelect.innerHTML =
+        '<option value="">Select constituency first</option>';
+
+    wardSelect.disabled = true;
+
+    searchInput.value = "";
+
+    // Clear county parameter from the URL
+
+    window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+    );
+
+    filterStations();
+
+});
+
+// START APPLICATION
+
+loadPollingStations();
+
+</script>
+
+</body>
+</html>

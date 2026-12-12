@@ -1,0 +1,1844 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uchaguzi Kenya | Election Map</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+:root {
+    --green:#006b3f;
+    --dark:#004d2d;
+    --light:#e8f3ed;
+    --red:#bb1e2d;
+    --ink:#202124;
+    --muted:#687078;
+    --border:#e5e8e6;
+    --background:#f7f9f8;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--background);
+    color:var(--ink);
+}
+
+.top-strip {
+    height:5px;
+    background:linear-gradient(to right,#000 0 33.33%,#bb1e2d 33.33% 66.66%,#006b3f 66.66%);
+}
+
+header {
+    background:white;
+    border-bottom:1px solid var(--border);
+}
+
+.header-inner {
+    max-width:1400px;
+    margin:auto;
+    padding:19px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-mark {
+    width:44px;
+    height:44px;
+    border-radius:10px;
+    background:var(--green);
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:19px;
+    font-weight:bold;
+}
+
+.brand h1 {
+    margin:0;
+    font-size:21px;
+    color:var(--dark);
+}
+
+.brand p {
+    margin:4px 0 0;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.header-tag {
+    background:var(--light);
+    color:var(--dark);
+    padding:9px 13px;
+    border-radius:25px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+nav { background:var(--dark); }
+
+.nav-inner {
+    max-width:1400px;
+    margin:auto;
+    padding:0 24px;
+    display:flex;
+    gap:27px;
+    overflow-x:auto;
+}
+
+nav a {
+    color:white;
+    padding:15px 0;
+    font-size:13px;
+    font-weight:bold;
+    white-space:nowrap;
+    border-bottom:3px solid transparent;
+    text-decoration:none;
+}
+
+nav a:hover, nav a.active {
+    color:white;
+    border-bottom-color:#f4d35e;
+}
+
+.container {
+    max-width:1400px;
+    margin:28px auto;
+    padding:0 24px;
+}
+
+.breadcrumb {
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:17px;
+}
+
+.page-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    margin-bottom:22px;
+}
+
+.page-heading h2 {
+    margin:0 0 8px;
+    font-size:28px;
+}
+
+.page-heading p {
+    margin:0;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+}
+
+.year-label {
+    background:var(--light);
+    color:var(--dark);
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+    margin-bottom:20px;
+}
+
+.stat-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:17px;
+    min-width:0;
+}
+
+.stat-card p {
+    color:var(--muted);
+    font-size:12px;
+    margin:0 0 9px;
+}
+
+.stat-card h3 {
+    color:var(--dark);
+    font-size:22px;
+    margin:0;
+    overflow-wrap:anywhere;
+}
+
+.toolbar-panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:15px;
+    margin-bottom:17px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.toolbar-left,.toolbar-right {
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+button {
+    border:none;
+    border-radius:7px;
+    background:var(--green);
+    color:white;
+    padding:11px 15px;
+    font-size:12px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover { background:var(--dark); }
+
+button:disabled {
+    background:#aeb8b1;
+    cursor:not-allowed;
+}
+
+button.secondary {
+    background:#edf3ef;
+    color:var(--dark);
+    border:1px solid #dce8df;
+}
+
+button.secondary:hover { background:#dcebe1; }
+
+#status {
+    background:white;
+    border:1px solid var(--border);
+    border-left:4px solid var(--green);
+    border-radius:8px;
+    padding:13px 15px;
+    margin-bottom:16px;
+    font-size:12px;
+    color:#4b554e;
+    line-height:1.6;
+}
+
+#status.error {
+    background:#fff0f0;
+    border-left-color:var(--red);
+    color:#922020;
+}
+
+.map-panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px #00000005;
+}
+
+.map-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:12px;
+}
+
+.map-heading h3 {
+    margin:0;
+    font-size:16px;
+}
+
+.map-heading span {
+    color:var(--muted);
+    font-size:11px;
+}
+
+#map {
+    width:100%;
+    height:70vh;
+    min-height:490px;
+    background:#eaf0ec;
+    border:1px solid #dce6df;
+    border-radius:9px;
+    overflow:hidden;
+}
+
+.leaflet-container {
+    font-family:Arial,sans-serif;
+}
+
+.leaflet-tooltip {
+    background:white;
+    border:1px solid var(--green);
+    border-radius:5px;
+    color:#153e2a;
+    font-size:11px;
+    font-weight:bold;
+    padding:5px 7px;
+    box-shadow:0 1px 4px #00000018;
+}
+
+.leaflet-tooltip:before { display:none; }
+
+.leaflet-popup-content-wrapper {
+    border-radius:8px;
+}
+
+.leaflet-popup-content {
+    font-size:12px;
+    line-height:1.6;
+}
+
+.legend {
+    background:white;
+    padding:12px 14px;
+    line-height:1.8;
+    border-radius:8px;
+    box-shadow:0 1px 7px #00000025;
+    font-size:11px;
+}
+
+.legend-title {
+    font-weight:bold;
+    margin-bottom:5px;
+    color:var(--dark);
+}
+
+.legend i {
+    display:inline-block;
+    width:13px;
+    height:13px;
+    margin-right:6px;
+    vertical-align:middle;
+    border-radius:2px;
+}
+
+.content-grid {
+    display:grid;
+    grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);
+    gap:18px;
+    align-items:start;
+}
+
+.panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:19px;
+    margin-bottom:18px;
+    min-width:0;
+    box-shadow:0 2px 8px #00000005;
+}
+
+.panel h3 {
+    margin:0 0 12px;
+    color:var(--dark);
+    font-size:16px;
+}
+
+.panel p {
+    color:#59635d;
+    font-size:12px;
+    line-height:1.7;
+    margin:7px 0;
+}
+
+#iebcBox {
+    display:none;
+    background:#fff8e6;
+    border:1px solid #f0dfad;
+    border-left:4px solid #d9a329;
+    border-radius:8px;
+    padding:14px;
+    margin-bottom:15px;
+}
+
+#iebcBox h3 {
+    color:#765411;
+    margin:0 0 8px;
+    font-size:14px;
+}
+
+#iebcInfo {
+    color:#5d502f;
+    font-size:12px;
+    line-height:1.7;
+}
+
+#details {
+    color:#59635d;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.station-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-top:18px;
+    margin-bottom:12px;
+}
+
+.station-header h3 { margin:0; }
+
+.station-count {
+    background:var(--light);
+    color:var(--dark);
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.station-list {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-top:12px;
+}
+
+.station-card {
+    background:#f7faf8;
+    border:1px solid #e0e9e3;
+    border-left:4px solid var(--green);
+    border-radius:7px;
+    padding:12px;
+    min-width:0;
+}
+
+.station-card h4 {
+    color:var(--dark);
+    margin:0 0 8px;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+
+.station-card p {
+    margin:5px 0;
+    color:#626d66;
+    font-size:11px;
+    overflow-wrap:anywhere;
+}
+
+.info-list {
+    display:grid;
+    gap:10px;
+}
+
+.info-item {
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    background:#f6f9f7;
+    border-radius:7px;
+    padding:11px;
+    font-size:12px;
+    line-height:1.5;
+}
+
+.info-number {
+    background:var(--green);
+    color:white;
+    border-radius:50%;
+    width:23px;
+    height:23px;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.disclaimer {
+    background:#f4f7f5;
+    border-radius:8px;
+    padding:13px;
+    color:#59635d;
+    font-size:11px;
+    line-height:1.7;
+}
+
+.empty-stations {
+    background:#f6f8f7;
+    border:1px dashed #cbd8ce;
+    border-radius:8px;
+    padding:20px;
+    color:#687078;
+    font-size:12px;
+    line-height:1.7;
+    grid-column:1/-1;
+}
+
+footer {
+    background:#073e29;
+    color:white;
+    text-align:center;
+    padding:27px 15px;
+    margin-top:35px;
+}
+
+footer p {
+    margin:5px 0;
+    color:#d7e5dc;
+    font-size:12px;
+}
+
+footer .disclaimer {
+    background:none;
+    color:#b9d0c2;
+    font-size:11px;
+}
+
+.hidden { display:none !important; }
+
+@media(max-width:850px) {
+    .content-grid { grid-template-columns:1fr; }
+    .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #map { height:65vh; }
+}
+
+@media(max-width:550px) {
+    .header-inner { padding:15px; }
+    .brand h1 { font-size:18px; }
+    .header-tag { display:none; }
+    .nav-inner { padding:0 15px; gap:20px; }
+    .container { padding:0 13px; margin-top:20px; }
+    .page-heading { flex-direction:column; }
+    .page-heading h2 { font-size:23px; }
+    .year-label { white-space:normal; }
+    .toolbar-panel { align-items:stretch; }
+    .toolbar-left,.toolbar-right { width:100%; }
+    .toolbar-panel button { flex:1; }
+    .stats { gap:9px; }
+    .stat-card { padding:13px; }
+    .stat-card h3 { font-size:18px; }
+    .map-panel { padding:9px; }
+    #map { height:60vh; min-height:390px; }
+    .station-list { grid-template-columns:1fr; }
+    .panel { padding:15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-strip"></div>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-mark">UK</div>
+            <div>
+                <h1>UCHAGUZI KENYA</h1>
+                <p>Kenya Election Information Portal</p>
+            </div>
+        </div>
+        <div class="header-tag">INDEPENDENT ELECTION PLATFORM</div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html">Home</a>
+        <a href="parties.html">Political Parties</a>
+        <a href="county.html">Counties</a>
+        <a href="map.html" class="active">Election Map</a>
+        <a href="results.html">Results</a>
+        <a href="polling-stations.html">Polling Stations</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="breadcrumb" id="breadcrumb">
+        Home / Election Map / Kenya / Counties
+    </div>
+
+    <section class="page-heading">
+        <div>
+            <h2>Kenya Election Map</h2>
+            <p>Explore the 47 counties, constituencies, wards and polling station records.</p>
+        </div>
+        <div class="year-label">2022 REGISTERED VOTERS</div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Counties</p>
+            <h3 id="countyTotal">47</h3>
+        </div>
+        <div class="stat-card">
+            <p>Constituencies loaded</p>
+            <h3 id="constituencyTotal">-</h3>
+        </div>
+        <div class="stat-card">
+            <p>Wards loaded</p>
+            <h3 id="wardTotal">-</h3>
+        </div>
+        <div class="stat-card">
+            <p>Polling station records</p>
+            <h3 id="stationTotal">-</h3>
+        </div>
+    </section>
+
+    <section class="toolbar-panel">
+        <div class="toolbar-left">
+            <button onclick="showCounties()">View All Counties</button>
+            <button id="backButton" class="secondary" onclick="goBack()" disabled>
+                ← Back
+            </button>
+        </div>
+
+        <div class="toolbar-right">
+            <button class="secondary" onclick="resetMapView()">Reset Map View</button>
+        </div>
+    </section>
+
+    <div id="status">Loading Kenya election map data...</div>
+
+    <section class="map-panel">
+        <div class="map-heading">
+            <h3>Interactive election map</h3>
+            <span>Click a county, constituency or ward to explore</span>
+        </div>
+
+        <div id="map"></div>
+    </section>
+
+    <section class="content-grid">
+
+        <div class="panel">
+            <div id="iebcBox">
+                <h3>IEBC County Head Office</h3>
+                <div id="iebcInfo"></div>
+            </div>
+
+            <h3>Selected location</h3>
+
+            <p id="details">
+                Select a county to view its constituencies.
+                Select a constituency to view its wards.
+                Select a ward to view its polling stations.
+            </p>
+
+            <div class="station-header">
+                <h3>Polling stations</h3>
+                <span class="station-count" id="stationCount">No ward selected</span>
+            </div>
+
+            <div id="stationList" class="station-list"></div>
+        </div>
+
+        <aside>
+            <div class="panel">
+                <h3>How to use the map</h3>
+
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="info-number">1</span>
+                        <span>Select a county to view its constituencies.</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-number">2</span>
+                        <span>Select a constituency to view its wards.</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-number">3</span>
+                        <span>Select a ward to find its polling station records.</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-number">4</span>
+                        <span>Use the Back button to return to the previous map level.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Map legend</h3>
+                <p>County colours represent registered voters in the 2022 election dataset.</p>
+                <div class="legend" style="box-shadow:none;border:1px solid #e5e8e6">
+                    <div class="legend-title">Registered voters (2022)</div>
+                    <div><i style="background:#fff0b3"></i> Below 200,000</div>
+                    <div><i style="background:#ffd166"></i> 200,000 – 399,999</div>
+                    <div><i style="background:#f4a261"></i> 400,000 – 599,999</div>
+                    <div><i style="background:#e76f51"></i> 600,000 – 999,999</div>
+                    <div><i style="background:#ce1126"></i> 1,000,000 and above</div>
+                    <div><i style="background:#bdbdbd"></i> Data unavailable</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Important information</h3>
+                <div class="disclaimer">
+                    This is an independent election information platform.
+                    It is not affiliated with IEBC or any political party.
+                    Registered voter figures are identified as 2022 data.
+                </div>
+            </div>
+        </aside>
+
+    </section>
+
+</main>
+
+<footer>
+    <p><strong>UCHAGUZI KENYA</strong></p>
+    <p>Kenya Election Information Portal</p>
+    <p class="disclaimer">
+        An independent election information project.
+        Not affiliated with IEBC or any political party.
+    </p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
+
+<script>
+
+// ==================================================
+// 1. MAP SETUP
+// ==================================================
+
+// No external tile layer is used.
+// This keeps neighbouring countries and map labels off the map.
+
+const map = L.map("map", {
+    zoomControl:true,
+    minZoom:5,
+    maxZoom:18,
+    attributionControl:false
+}).setView([0.2,37.9],6);
+
+const kenyaBounds = L.latLngBounds(
+    [-5.2,33.8],
+    [5.2,42.5]
+);
+
+map.setMaxBounds(kenyaBounds);
+
+// ==================================================
+// 2. DATA VARIABLES
+// ==================================================
+
+let countyData = null;
+let constituencyData = null;
+let wardData = null;
+let voterData = null;
+
+let pollingData = [];
+
+let countyLayer = null;
+let constituencyLayer = null;
+let wardLayer = null;
+let iebcMarker = null;
+
+let currentLevel = "county";
+
+let selectedCounty = null;
+let selectedConstituency = null;
+let selectedWard = null;
+
+// ==================================================
+// 3. IEBC COUNTY OFFICE INFORMATION
+// ==================================================
+
+const iebcOffices = {
+"Mombasa":{office:"IEBC Mombasa County Office",town:"Mombasa Town, Nkrumah Road",lat:-4.0435,lng:39.6682},
+"Kwale":{office:"IEBC Kwale County Office",town:"Kwale Town",lat:-4.1819,lng:39.4606},
+"Kilifi":{office:"IEBC Kilifi County Office",town:"Kilifi Town, Malindi Road",lat:-3.5107,lng:39.9093},
+"Tana River":{office:"IEBC Tana River County Office",town:"Hola Town",lat:-1.52,lng:40.02},
+"Lamu":{office:"IEBC Lamu County Office",town:"Lamu Town",lat:-2.2717,lng:40.902},
+"Taita-Taveta":{office:"IEBC Taita-Taveta County Office",town:"Voi Town",lat:-3.3962,lng:38.5639},
+"Garissa":{office:"IEBC Garissa County Office",town:"Garissa Town",lat:-0.4532,lng:39.646},
+"Wajir":{office:"IEBC Wajir County Office",town:"Wajir Town",lat:1.7475,lng:40.0589},
+"Mandera":{office:"IEBC Mandera County Office",town:"Mandera Town",lat:3.9366,lng:41.8678},
+"Marsabit":{office:"IEBC Marsabit County Office",town:"Marsabit Town",lat:2.3284,lng:37.9899},
+"Isiolo":{office:"IEBC Isiolo County Office",town:"Isiolo Town",lat:0.3557,lng:37.5829},
+"Meru":{office:"IEBC Meru County Office",town:"Meru Town",lat:0.0463,lng:37.6559},
+"Tharaka-Nithi":{office:"IEBC Tharaka-Nithi County Office",town:"Chuka Town",lat:-0.3321,lng:37.6572},
+"Embu":{office:"IEBC Embu County Office",town:"Embu Town",lat:-0.5311,lng:37.4506},
+"Kitui":{office:"IEBC Kitui County Office",town:"Kitui Town",lat:-1.3667,lng:38.0106},
+"Machakos":{office:"IEBC Machakos County Office",town:"Machakos Town",lat:-1.5177,lng:37.2634},
+"Makueni":{office:"IEBC Makueni County Office",town:"Wote Town",lat:-1.7815,lng:37.629},
+"Nyandarua":{office:"IEBC Nyandarua County Office",town:"Ol Kalou Town",lat:-0.2747,lng:36.38},
+"Nyeri":{office:"IEBC Nyeri County Office",town:"Nyeri Town",lat:-0.4197,lng:36.9438},
+"Kirinyaga":{office:"IEBC Kirinyaga County Office",town:"Kerugoya Town",lat:-0.4986,lng:37.28},
+"Murang'a":{office:"IEBC Muranga County Office",town:"Muranga Town",lat:-0.7167,lng:37.15},
+"Kiambu":{office:"IEBC Kiambu County Office",town:"Kiambu Town",lat:-1.1746,lng:36.8305},
+"Turkana":{office:"IEBC Turkana County Office",town:"Lodwar Town",lat:3.1191,lng:35.5973},
+"West Pokot":{office:"IEBC West Pokot County Office",town:"Kapenguria Town",lat:1.2389,lng:35.11},
+"Samburu":{office:"IEBC Samburu County Office",town:"Maralal Town",lat:0.9463,lng:36.959},
+"Trans Nzoia":{office:"IEBC Trans Nzoia County Office",town:"Kitale Town",lat:1.0157,lng:36.9897},
+"Uasin Gishu":{office:"IEBC Uasin Gishu County Office",town:"Eldoret Town",lat:0.5143,lng:35.2698},
+"Elgeyo-Marakwet":{office:"IEBC Elgeyo-Marakwet County Office",town:"Iten Town",lat:0.6794,lng:35.5086},
+"Nandi":{office:"IEBC Nandi County Office",town:"Kapsabet Town",lat:0.2,lng:35.1},
+"Baringo":{office:"IEBC Baringo County Office",town:"Kabarnet Town",lat:0.5,lng:36.08},
+"Laikipia":{office:"IEBC Laikipia County Office",town:"Nanyuki Town",lat:-0.0167,lng:37.0736},
+"Nakuru":{office:"IEBC Nakuru County Office",town:"Nakuru Town",lat:-0.3031,lng:36.08},
+"Narok":{office:"IEBC Narok County Office",town:"Narok Town",lat:-1.0787,lng:35.865},
+"Kajiado":{office:"IEBC Kajiado County Office",town:"Kajiado Town",lat:-1.85,lng:36.78},
+"Kericho":{office:"IEBC Kericho County Office",town:"Kericho Town",lat:-0.3677,lng:35.2831},
+"Bomet":{office:"IEBC Bomet County Office",town:"Bomet Town",lat:-0.781,lng:35.3428},
+"Kakamega":{office:"IEBC Kakamega County Office",town:"Kakamega Town",lat:0.2827,lng:34.7519},
+"Vihiga":{office:"IEBC Vihiga County Office",town:"Mbale Town",lat:0.0833,lng:34.7167},
+"Bungoma":{office:"IEBC Bungoma County Office",town:"Bungoma Town",lat:0.5695,lng:34.5607},
+"Busia":{office:"IEBC Busia County Office",town:"Busia Town",lat:0.46,lng:34.11},
+"Siaya":{office:"IEBC Siaya County Office",town:"Siaya Town",lat:0.06,lng:34.29},
+"Kisumu":{office:"IEBC Kisumu County Office",town:"Kisumu Town",lat:-0.0917,lng:34.768},
+"Homa Bay":{office:"IEBC Homa Bay County Office",town:"Homa Bay Town",lat:-0.5917,lng:34.46},
+"Migori":{office:"IEBC Migori County Office",town:"Migori Town",lat:-1.0634,lng:34.4731},
+"Kisii":{office:"IEBC Kisii County Office",town:"Kisii Town",lat:-0.6773,lng:34.7796},
+"Nyamira":{office:"IEBC Nyamira County Office",town:"Nyamira Town",lat:-0.5667,lng:34.9333},
+"Nairobi":{office:"IEBC Nairobi County Office",town:"Nairobi, Anniversary Towers",lat:-1.2833,lng:36.8172}
+};
+
+function normalize(input) {
+    return String(input || "")
+        .toLowerCase()
+        .replace(/county/g,"")
+        .replace(/constituency/g,"")
+        .replace(/[^a-z0-9]/g,"");
+}
+
+function showIEBCOffice(countyName) {
+
+    const key = Object.keys(iebcOffices).find(
+        name => normalize(name) === normalize(countyName)
+    );
+
+    if (!key) {
+        document.getElementById("iebcBox").style.display = "none";
+        return;
+    }
+
+    const info = iebcOffices[key];
+
+    if (iebcMarker) map.removeLayer(iebcMarker);
+
+    iebcMarker = L.marker([info.lat,info.lng]).addTo(map);
+
+    iebcMarker.bindPopup(
+        "<b>" + info.office + "</b><br>" +
+        info.town + "<br>County: " + key
+    );
+
+    document.getElementById("iebcBox").style.display = "block";
+
+    document.getElementById("iebcInfo").innerHTML =
+        "<b>" + info.office + "</b><br>" +
+        info.town + "<br>" +
+        "<small>Office location marker shown on the map.</small>";
+}
+
+// ==================================================
+// 4. HELPER FUNCTIONS
+// ==================================================
+
+function getProperty(properties,names) {
+
+    for (const name of names) {
+        if (
+            properties &&
+            properties[name] !== undefined &&
+            properties[name] !== null &&
+            properties[name] !== ""
+        ) {
+            return properties[name];
+        }
+    }
+
+    return "";
+}
+
+function getCountyName(feature) {
+    return getProperty(feature.properties,[
+        "adm1_name","ADM1_EN","ADM1_NAME",
+        "county","County","COUNTY",
+        "name","NAME_1","county_name"
+    ]);
+}
+
+function getConstituencyName(feature) {
+    return getProperty(feature.properties,[
+        "adm2_name","ADM2_EN","ADM2_NAME",
+        "constituency","Constituency",
+        "name","NAME_2","constituency_name"
+    ]);
+}
+
+function getWardName(feature) {
+    return getProperty(feature.properties,[
+        "name","ward_name","WARD_NAME",
+        "ward","NAME"
+    ]);
+}
+
+function formatNumber(number) {
+    return Number(number || 0).toLocaleString("en-KE");
+}
+
+function numberValue(value) {
+    if (typeof value === "number") return value;
+
+    if (typeof value === "string") {
+        return Number(value.replace(/,/g,""));
+    }
+
+    return NaN;
+}
+
+function setStatus(message,isError=false) {
+    const element = document.getElementById("status");
+    element.textContent = message;
+    element.classList.toggle("error",isError);
+}
+
+function setDetails(message) {
+    document.getElementById("details").textContent = message;
+}
+
+function clearStationList() {
+    document.getElementById("stationList").innerHTML = "";
+    document.getElementById("stationCount").textContent = "No ward selected";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g,char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+// ==================================================
+// 5. VOTER DATA
+// ==================================================
+
+function collectVoterRecords(data,records=[]) {
+
+    if (Array.isArray(data)) {
+        data.forEach(item => collectVoterRecords(item,records));
+        return records;
+    }
+
+    if (!data || typeof data !== "object") return records;
+
+    const county = getProperty(data,[
+        "county","county_name","County","name","countyName"
+    ]);
+
+    const voters = getProperty(data,[
+        "registered_voters",
+        "registeredVoters",
+        "voters",
+        "total_registered_voters",
+        "total",
+        "registered_voters_2022"
+    ]);
+
+    if (county && voters !== "") {
+        const amount = numberValue(voters);
+
+        if (Number.isFinite(amount)) {
+            records.push({county,voters:amount});
+        }
+    }
+
+    Object.values(data).forEach(item => {
+        if (item && typeof item === "object") {
+            collectVoterRecords(item,records);
+        }
+    });
+
+    return records;
+}
+
+let voterRecords = [];
+
+function getVotersForCounty(countyName) {
+
+    const target = normalize(countyName);
+
+    const record = voterRecords.find(
+        item => normalize(item.county) === target
+    );
+
+    return record ? record.voters : null;
+}
+
+// ==================================================
+// 6. COUNTY COLOURS
+// ==================================================
+
+function countyColour(voters) {
+
+    if (voters === null || voters === undefined) return "#bdbdbd";
+
+    if (voters < 200000) return "#fff0b3";
+    if (voters < 400000) return "#ffd166";
+    if (voters < 600000) return "#f4a261";
+    if (voters < 1000000) return "#e76f51";
+
+    return "#ce1126";
+}
+
+function countyStyle(feature) {
+
+    const voters = getVotersForCounty(getCountyName(feature));
+
+    return {
+        fillColor:countyColour(voters),
+        weight:1.5,
+        opacity:1,
+        color:"#ffffff",
+        fillOpacity:0.92
+    };
+}
+
+function addLabel(layer,name) {
+    if (!name) return;
+
+    layer.bindTooltip(name,{
+        permanent:true,
+        direction:"center",
+        className:"county-label"
+    });
+}
+
+// ==================================================
+// 7. REMOVE MAP LAYERS
+// ==================================================
+
+function removeMapLayers() {
+
+    if (countyLayer) {
+        map.removeLayer(countyLayer);
+        countyLayer = null;
+    }
+
+    if (constituencyLayer) {
+        map.removeLayer(constituencyLayer);
+        constituencyLayer = null;
+    }
+
+    if (wardLayer) {
+        map.removeLayer(wardLayer);
+        wardLayer = null;
+    }
+
+    if (iebcMarker) {
+        map.removeLayer(iebcMarker);
+        iebcMarker = null;
+    }
+
+    document.getElementById("iebcBox").style.display = "none";
+}
+
+// ==================================================
+// 8. SHOW ALL COUNTIES
+// ==================================================
+
+function showCounties() {
+
+    currentLevel = "county";
+
+    selectedCounty = null;
+    selectedConstituency = null;
+    selectedWard = null;
+
+    removeMapLayers();
+    clearStationList();
+
+    countyLayer = L.geoJSON(countyData,{
+
+        style:countyStyle,
+
+        onEachFeature:function(feature,layer) {
+
+            const name = getCountyName(feature);
+            const voters = getVotersForCounty(name);
+
+            addLabel(layer,name);
+
+            layer.bindPopup(
+                "<b>" + escapeHTML(name) + " County</b><br>" +
+                "Registered voters (2022): " +
+                (voters === null ? "Data unavailable" : formatNumber(voters)) +
+                "<br><br>Click this county to view constituencies."
+            );
+
+            layer.on("mouseover",function() {
+                layer.setStyle({
+                    weight:3,
+                    color:"#006b3f",
+                    fillOpacity:1
+                });
+            });
+
+            layer.on("mouseout",function() {
+                countyLayer.resetStyle(layer);
+            });
+
+            layer.on("click",function() {
+                showConstituencies(feature);
+            });
+        }
+
+    }).addTo(map);
+
+    if (countyLayer.getBounds().isValid()) {
+        map.fitBounds(countyLayer.getBounds(),{padding:[20,20]});
+    }
+
+    document.getElementById("breadcrumb").textContent =
+        "Home / Election Map / Kenya / Counties";
+
+    setDetails(
+        "Kenya's counties are displayed using 2022 registered-voter figures. Select a county to view its constituencies."
+    );
+
+    setStatus(
+        "Showing " + countyData.features.length +
+        " county boundaries. Select a county to explore."
+    );
+
+    document.getElementById("backButton").disabled = true;
+}
+
+// ==================================================
+// 9. SHOW CONSTITUENCIES
+// ==================================================
+
+function showConstituencies(countyFeature) {
+
+    const countyName = getCountyName(countyFeature);
+
+    if (!countyName) {
+        setStatus("Could not identify this county.",true);
+        return;
+    }
+
+    currentLevel = "constituency";
+
+    selectedCounty = countyName;
+    selectedConstituency = null;
+    selectedWard = null;
+
+    removeMapLayers();
+    clearStationList();
+
+    showIEBCOffice(countyName);
+
+    const selectedAreas = {
+        type:"FeatureCollection",
+        features:constituencyData.features.filter(feature => {
+
+            const featureCounty = getProperty(feature.properties,[
+                "adm1_name","ADM1_EN","ADM1_NAME",
+                "county","county_name","NAME_1"
+            ]);
+
+            return normalize(featureCounty) === normalize(countyName);
+        })
+    };
+
+    if (selectedAreas.features.length === 0) {
+        showError(
+            "No constituencies matched " + countyName +
+            ". Check the county names in the boundary data."
+        );
+        return;
+    }
+
+    constituencyLayer = L.geoJSON(selectedAreas,{
+
+        style:{
+            color:"#006b3f",
+            weight:1.5,
+            fillColor:"#83c9a5",
+            fillOpacity:0.7
+        },
+
+        onEachFeature:function(feature,layer) {
+
+            const name = getConstituencyName(feature);
+
+            addLabel(layer,name);
+
+            layer.bindPopup(
+                "<b>" + escapeHTML(name) + "</b><br>" +
+                escapeHTML(countyName) + " County<br><br>" +
+                "Click to view wards."
+            );
+
+            layer.on("mouseover",function() {
+                layer.setStyle({
+                    weight:3,
+                    color:"#ce1126",
+                    fillOpacity:0.95
+                });
+            });
+
+            layer.on("mouseout",function() {
+                constituencyLayer.resetStyle(layer);
+            });
+
+            layer.on("click",function() {
+                showWards(feature);
+            });
+        }
+
+    }).addTo(map);
+
+    if (constituencyLayer.getBounds().isValid()) {
+        map.fitBounds(constituencyLayer.getBounds(),{padding:[15,15]});
+    }
+
+    document.getElementById("breadcrumb").textContent =
+        "Home / Election Map / " + countyName + " / Constituencies";
+
+    setDetails(
+        selectedAreas.features.length +
+        " constituencies found in " + countyName +
+        " County. Select a constituency to view its wards."
+    );
+
+    setStatus(
+        countyName + " County: " +
+        selectedAreas.features.length +
+        " constituencies displayed."
+    );
+
+    document.getElementById("backButton").disabled = false;
+}
+
+// ==================================================
+// 10. FIND WARD CONSTITUENCY
+// ==================================================
+
+function findWardConstituency(wardFeature) {
+
+    // First try any constituency name already included in the ward file.
+
+    const directName = getProperty(wardFeature.properties,[
+        "adm2_name",
+        "constituency",
+        "constituency_name",
+        "Constituency",
+        "NAME_2"
+    ]);
+
+    if (directName) {
+        return constituencyData.features.find(area => {
+
+            const areaCounty = getProperty(area.properties,[
+                "adm1_name","ADM1_EN","ADM1_NAME",
+                "county","county_name","NAME_1"
+            ]);
+
+            return (
+                normalize(areaCounty) === normalize(selectedCounty) &&
+                normalize(getConstituencyName(area)) === normalize(directName)
+            );
+        }) || null;
+    }
+
+    // Otherwise use the geographic position of the ward.
+
+    try {
+
+        const point = turf.pointOnFeature(wardFeature);
+
+        for (const area of constituencyData.features) {
+
+            const areaCounty = getProperty(area.properties,[
+                "adm1_name","ADM1_EN","ADM1_NAME",
+                "county","county_name","NAME_1"
+            ]);
+
+            if (normalize(areaCounty) !== normalize(selectedCounty)) {
+                continue;
+            }
+
+            if (turf.booleanPointInPolygon(point,area)) {
+                return area;
+            }
+        }
+
+    } catch(error) {
+        console.warn("Could not match ward:",error);
+    }
+
+    return null;
+}
+
+// ==================================================
+// 11. SHOW WARDS
+// ==================================================
+
+function showWards(constituencyFeature) {
+
+    const constituencyName = getConstituencyName(constituencyFeature);
+
+    if (!constituencyName) {
+        setStatus("Could not identify this constituency.",true);
+        return;
+    }
+
+    currentLevel = "ward";
+
+    selectedConstituency = constituencyName;
+    selectedWard = null;
+
+    removeMapLayers();
+    clearStationList();
+
+    showIEBCOffice(selectedCounty);
+
+    const matchedWards = [];
+
+    wardData.features.forEach(ward => {
+
+        const matchedArea = findWardConstituency(ward);
+
+        if (
+            matchedArea &&
+            normalize(getConstituencyName(matchedArea)) ===
+            normalize(constituencyName)
+        ) {
+            matchedWards.push(ward);
+        }
+    });
+
+    if (matchedWards.length === 0) {
+        showError(
+            "No wards were matched to " + constituencyName +
+            ". Check the ward and constituency boundary data."
+        );
+        return;
+    }
+
+    const selectedWards = {
+        type:"FeatureCollection",
+        features:matchedWards
+    };
+
+    wardLayer = L.geoJSON(selectedWards,{
+
+        style:{
+            color:"#ce1126",
+            weight:1.3,
+            fillColor:"#f4a261",
+            fillOpacity:0.72
+        },
+
+        onEachFeature:function(feature,layer) {
+
+            const name = getWardName(feature);
+
+            const wardCode = getProperty(feature.properties,[
+                "code","ward_code","WARD_CODE",
+                "ward_pcode","ward_id","adm3_pcode"
+            ]);
+
+            addLabel(layer,name);
+
+            layer.bindPopup(
+                "<b>" + escapeHTML(name) + " Ward</b><br>" +
+                "Constituency: " + escapeHTML(constituencyName) + "<br>" +
+                "County: " + escapeHTML(selectedCounty) + "<br>" +
+                "Ward code: " + escapeHTML(wardCode || "Not available") +
+                "<br><br>Click to view polling stations."
+            );
+
+            layer.on("mouseover",function() {
+                layer.setStyle({
+                    weight:3,
+                    color:"#006b3f",
+                    fillOpacity:1
+                });
+            });
+
+            layer.on("mouseout",function() {
+                wardLayer.resetStyle(layer);
+            });
+
+            layer.on("click",function() {
+                showPollingStations(feature);
+            });
+        }
+
+    }).addTo(map);
+
+    if (wardLayer.getBounds().isValid()) {
+        map.fitBounds(wardLayer.getBounds(),{padding:[15,15]});
+    }
+
+    document.getElementById("breadcrumb").textContent =
+        "Home / Election Map / " + selectedCounty + " / " +
+        constituencyName + " / Wards";
+
+    setDetails(
+        matchedWards.length + " wards found in " +
+        constituencyName + ". Select a ward to see polling station records."
+    );
+
+    setStatus(
+        constituencyName + ": " + matchedWards.length +
+        " wards displayed."
+    );
+
+    document.getElementById("backButton").disabled = false;
+}
+
+// ==================================================
+// 12. POLLING STATION HELPERS
+// ==================================================
+
+function extractPollingRecords(data) {
+
+    if (Array.isArray(data)) return data;
+
+    if (!data || typeof data !== "object") return [];
+
+    const possibleArrays = [
+        data.data,
+        data.records,
+        data.polling_stations,
+        data.pollingStations,
+        data.features
+    ];
+
+    for (const item of possibleArrays) {
+
+        if (Array.isArray(item)) {
+            return item.map(record =>
+                record && record.properties ? record.properties : record
+            );
+        }
+    }
+
+    return [];
+}
+
+function getPollingWardCode(record) {
+    return String(record.ward_code || "").padStart(4,"0");
+}
+
+function getPollingStationName(record) {
+    return record.name ||
+           record.reg_centre_name ||
+           record.registration_centre_name ||
+           "Unnamed polling station";
+}
+
+function getPollingStationCode(record) {
+    return record.polling_station_code || "";
+}
+
+function getPollingVoters(record) {
+    return record.registered_voters_2022;
+}
+
+// ==================================================
+// 13. SHOW POLLING STATIONS
+// ==================================================
+
+function showPollingStations(wardFeature) {
+
+    const wardName = getWardName(wardFeature);
+
+    const wardCodeRaw = getProperty(wardFeature.properties,[
+        "code","ward_code","WARD_CODE",
+        "ward_pcode","ward_id","adm3_pcode",
+        "ADM3_PCODE","code_3"
+    ]);
+
+    selectedWard = wardName;
+    currentLevel = "polling";
+
+    clearStationList();
+    showIEBCOffice(selectedCounty);
+
+    const wardCodeDigits = String(wardCodeRaw)
+        .replace(/[^0-9]/g,"");
+
+    const wardCode4 = wardCodeDigits.slice(-4);
+    const wardCodeFull = wardCodeDigits.slice(-10);
+
+    console.log(
+        "WARD CLICKED:",
+        wardName,
+        "raw code:",
+        wardCodeRaw,
+        "4-digit:",
+        wardCode4,
+        "full:",
+        wardCodeFull
+    );
+
+    const matchingStations = pollingData.filter(record => {
+
+        const pWard = getPollingWardCode(record);
+
+        const pCounty = String(record.county_code || "")
+            .padStart(3,"0");
+
+        const pConst = String(record.constituency_code || "")
+            .padStart(3,"0");
+
+        const pStationCode = String(record.polling_station_code || "");
+
+        const pFullWard = pCounty + pConst + pWard;
+
+        if (wardCodeFull && wardCodeFull === pFullWard) {
+            return true;
+        }
+
+        if (wardCodeFull && pStationCode.startsWith(wardCodeFull)) {
+            return true;
+        }
+
+        if (wardCode4 && pWard === wardCode4) {
+            return true;
+        }
+
+        return false;
+    });
+
+    document.getElementById("breadcrumb").textContent =
+        "Home / Election Map / " + selectedCounty + " / " +
+        selectedConstituency + " / " + wardName;
+
+    const list = document.getElementById("stationList");
+
+    if (matchingStations.length === 0) {
+
+        setStatus(
+            "No polling stations matched " + wardName +
+            ". Ward code: " + (wardCodeRaw || "Not available"),
+            true
+        );
+
+        setDetails(
+            "Ward: " + wardName +
+            " | Ward boundary code: " + (wardCodeRaw || "Not found") +
+            " | Polling station records loaded: " + pollingData.length
+        );
+
+        document.getElementById("stationCount").textContent =
+            "0 stations";
+
+        list.innerHTML =
+            '<div class="empty-stations">No polling stations matched this ward. The ward code and polling station codes may need to be checked.</div>';
+
+        console.log("SELECTED WARD DATA:",wardFeature.properties);
+        console.log("FIRST POLLING STATION RECORD:",pollingData[0]);
+
+        return;
+    }
+
+    let totalVoters = 0;
+
+    matchingStations.forEach((station,index) => {
+
+        const voters = numberValue(getPollingVoters(station));
+
+        if (Number.isFinite(voters)) {
+            totalVoters += voters;
+        }
+
+        const card = document.createElement("div");
+        card.className = "station-card";
+
+        const heading = document.createElement("h4");
+        heading.textContent =
+            (index + 1) + ". " + getPollingStationName(station);
+
+        const code = document.createElement("p");
+        code.textContent =
+            "Station code: " + (getPollingStationCode(station) || "Not available");
+
+        const voterText = document.createElement("p");
+        voterText.textContent =
+            "Registered voters (2022): " +
+            (Number.isFinite(voters) ? formatNumber(voters) : "Not available");
+
+        const wardText = document.createElement("p");
+        wardText.textContent =
+            "Ward code: " + getPollingWardCode(station);
+
+        card.append(heading,code,voterText,wardText);
+        list.appendChild(card);
+    });
+
+    document.getElementById("stationCount").textContent =
+        matchingStations.length + " stations";
+
+    setStatus(
+        matchingStations.length +
+        " polling stations found in " + wardName + " Ward."
+    );
+
+    setDetails(
+        "County: " + selectedCounty +
+        " | Constituency: " + selectedConstituency +
+        " | Ward: " + wardName +
+        " | Registered voters recorded: " + formatNumber(totalVoters)
+    );
+
+    document.getElementById("backButton").disabled = false;
+}
+
+// ==================================================
+// 14. ERROR HANDLING
+// ==================================================
+
+function showError(message) {
+    setStatus(message,true);
+    setDetails(message);
+    clearStationList();
+}
+
+function resetMapView() {
+
+    if (currentLevel === "county") {
+        showCounties();
+        return;
+    }
+
+    if (currentLevel === "constituency" && countyLayer) {
+        map.fitBounds(countyLayer.getBounds());
+        return;
+    }
+
+    if (currentLevel === "ward" && constituencyLayer) {
+        map.fitBounds(constituencyLayer.getBounds());
+        return;
+    }
+
+    if (currentLevel === "polling" && wardLayer) {
+        map.fitBounds(wardLayer.getBounds());
+    }
+}
+
+// ==================================================
+// 15. BACK BUTTON
+// ==================================================
+
+function goBack() {
+
+    if (currentLevel === "polling") {
+
+        const feature = constituencyData.features.find(area => {
+
+            const county = getProperty(area.properties,[
+                "adm1_name","ADM1_EN","ADM1_NAME",
+                "county","county_name","NAME_1"
+            ]);
+
+            return (
+                normalize(county) === normalize(selectedCounty) &&
+                normalize(getConstituencyName(area)) ===
+                normalize(selectedConstituency)
+            );
+        });
+
+        if (feature) showWards(feature);
+
+        return;
+    }
+
+    if (currentLevel === "ward") {
+
+        const feature = countyData.features.find(county =>
+            normalize(getCountyName(county)) === normalize(selectedCounty)
+        );
+
+        if (feature) showConstituencies(feature);
+
+        return;
+    }
+
+    if (currentLevel === "constituency") {
+        showCounties();
+    }
+}
+
+// ==================================================
+// 16. MAP LEGEND
+// ==================================================
+
+const legend = L.control({position:"bottomright"});
+
+legend.onAdd = function() {
+
+    const div = L.DomUtil.create("div","legend");
+
+    div.innerHTML = `
+        <div class="legend-title">Registered Voters (2022)</div>
+        <div><i style="background:#fff0b3"></i> Below 200,000</div>
+        <div><i style="background:#ffd166"></i> 200,000 - 399,999</div>
+        <div><i style="background:#f4a261"></i> 400,000 - 599,999</div>
+        <div><i style="background:#e76f51"></i> 600,000 - 999,999</div>
+        <div><i style="background:#ce1126"></i> 1,000,000 and above</div>
+        <div><i style="background:#bdbdbd"></i> Data unavailable</div>
+    `;
+
+    return div;
+};
+
+legend.addTo(map);
+
+// ==================================================
+// 17. LOAD MAP DATA
+// ==================================================
+
+async function startMap() {
+
+    try {
+
+        setStatus("Loading Kenya election map data...");
+
+        const [
+            countyResponse,
+            constituencyResponse,
+            wardResponse,
+            voterResponse,
+            pollingResponse
+        ] = await Promise.all([
+
+            fetch("kenya-map/ken-admin-1.geojson"),
+
+            fetch("kenya-map/ken-admin-2.geojson"),
+
+            fetch("kenya-map/kenya-wards.geojson"),
+
+            fetch("kenya-map/kenya-2022-county-voters.json"),
+
+            fetch("kenya-map/kenya%20polling%20station2026.json")
+        ]);
+
+        const responses = [
+            [countyResponse,"ken-admin-1.geojson"],
+            [constituencyResponse,"ken-admin-2.geojson"],
+            [wardResponse,"kenya-wards.geojson"],
+            [voterResponse,"kenya-2022-county-voters.json"],
+            [pollingResponse,"kenya polling station2026.json"]
+        ];
+
+        for (const [response,name] of responses) {
+
+            if (!response.ok) {
+                throw new Error(
+                    "Could not load " + name +
+                    ". HTTP error: " + response.status
+                );
+            }
+        }
+
+        countyData = await countyResponse.json();
+        constituencyData = await constituencyResponse.json();
+        wardData = await wardResponse.json();
+        voterData = await voterResponse.json();
+
+        const rawPollingData = await pollingResponse.json();
+
+        pollingData = extractPollingRecords(rawPollingData);
+
+        if (!Array.isArray(countyData.features)) {
+            throw new Error("County file has no features array.");
+        }
+
+        if (!Array.isArray(constituencyData.features)) {
+            throw new Error("Constituency file has no features array.");
+        }
+
+        if (!Array.isArray(wardData.features)) {
+            throw new Error("Ward file has no features array.");
+        }
+
+        if (pollingData.length === 0) {
+            throw new Error(
+                "Polling station file loaded, but no records were found."
+            );
+        }
+
+        voterRecords = collectVoterRecords(voterData);
+
+        document.getElementById("countyTotal").textContent =
+            countyData.features.length;
+
+        document.getElementById("constituencyTotal").textContent =
+            constituencyData.features.length;
+
+        document.getElementById("wardTotal").textContent =
+            wardData.features.length;
+
+        document.getElementById("stationTotal").textContent =
+            formatNumber(pollingData.length);
+
+        console.log("COUNTY DATA:",countyData);
+        console.log("CONSTITUENCY DATA:",constituencyData);
+        console.log("WARD DATA:",wardData);
+        console.log("VOTER DATA:",voterData);
+        console.log("POLLING DATA:",pollingData);
+
+        setStatus(
+            "Map data loaded successfully. " +
+            countyData.features.length + " counties, " +
+            constituencyData.features.length + " constituencies, " +
+            wardData.features.length + " wards and " +
+            formatNumber(pollingData.length) +
+            " polling station records."
+        );
+
+        showCounties();
+
+    } catch(error) {
+
+        console.error("MAP LOADING ERROR:",error);
+
+        setStatus("MAP ERROR: " + error.message,true);
+
+        setDetails(
+            "Some map data could not load. Check the file names and folder locations in your project."
+        );
+    }
+}
+
+// START MAP
+
+startMap();
+
+</script>
+
+</body>
+</html>

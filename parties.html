@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,69 +9,346 @@
     <title>Political Parties | Uchaguzi Kenya</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f5;
+            color: #222;
+        }
+
+        header {
+            background: #006b3f;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #006b3f, #004d2d);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: 32px;
+        }
+
+        .hero p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .directory {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .directory-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .directory-heading h2 {
+            color: #006b3f;
+        }
+
+        .directory-count {
+            color: #006b3f;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .search-box {
+            max-width: 650px;
+            margin: 25px auto 35px;
+        }
+
+        #partySearch {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        #partySearch:focus {
+            border-color: #006b3f;
+            box-shadow: 0 0 5px #006b3f55;
+        }
+
+        .parties-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .party-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            border-top: 4px solid #006b3f;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .party-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 18px rgba(0,0,0,0.1);
+        }
+
+        .party-card h2 {
+            font-size: 19px;
+            color: #222;
+            margin: 0 0 12px;
+        }
+
+        .party-card h3 {
+            display: inline-block;
+            background: #e4f3eb;
+            color: #006b3f;
+            padding: 7px 13px;
+            border-radius: 5px;
+            margin: 0 0 15px;
+        }
+
+        .party-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .error-message {
+            text-align: center;
+            color: #b00020;
+            padding: 25px;
+        }
+
+        footer {
+            background: #006b3f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <header>
-
         <h2>UCHAGUZI KENYA</h2>
 
         <nav>
             <a href="index.html">Home</a>
             <a href="parties.html">Political Parties</a>
         </nav>
-
     </header>
 
-    <section>
-
+    <section class="hero">
         <h1>Political Parties in Kenya</h1>
-
-        <p>Explore political parties and their information.</p>
-        <input type="text" id="partySearch" placeholder="SEARCH HERE" style="display:block; width:450px; padding:15px; border:3px solid red;">
-
-        <div class="parties-container">
-
-            <div class="party-card">
-                <h2>Orange Democratic Movement</h2>
-                <h3>ODM</h3>
-                <p>Explore party history, leadership and electoral information.</p>
-            </div>
-
-            <div class="party-card">
-                <h2>United Democratic Alliance</h2>
-                <h3>UDA</h3>
-                <p>Explore party history, leadership and electoral information.</p>
-            </div>
-
-            <div class="party-card">
-                <h2>Wiper Democratic Movement-Kenya</h2>
-                <h3>WDM-K</h3>
-                <p>Explore party history, leadership and electoral information.</p>
-            </div>
-
-        </div>
-<div class="party-card">
-    <h2>Jubilee Party</h2>
-    <h3>JP</h3>
-    <p>Explore party history, leadership and electoral information.</p>
-</div>
-
-<div class="party-card">
-    <h2>Kenya African National Union</h2>
-    <h3>KANU</h3>
-    <p>Explore party history, leadership and electoral information.</p>
-</div>
-
-<div class="party-card">
-    <h2>Amani National Congress</h2>
-    <h3>ANC</h3>
-    <p>Explore party history, leadership and electoral information.</p>
-</div>
+        <p>Explore Kenya's political parties and their electoral information.</p>
     </section>
-    <script src="parties.js"></script>
+
+    <main class="directory">
+
+        <div class="directory-heading">
+            <h2>Political Party Directory</h2>
+
+            <p>
+                Search for a political party by its name or abbreviation.
+            </p>
+
+            <div class="directory-count" id="partyCount">
+                Loading political parties...
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="partySearch"
+                placeholder="Search political parties..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="parties-container" id="partiesContainer"></div>
+
+        <div class="no-results" id="noResults">
+            <h3>No political party found.</h3>
+            <p>Try another party name or abbreviation.</p>
+        </div>
+
+        <div id="loadError"></div>
+
+    </main>
+
+    <footer>
+        <p>Uchaguzi Kenya | Independent Electoral Information Platform</p>
+
+        <small>
+            This is an independent platform and is not affiliated with IEBC
+            or any political party.
+        </small>
+    </footer>
+
+    <!-- Load political party database first -->
+    <script src="./parties-data.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const container =
+                document.getElementById("partiesContainer");
+
+            const searchInput =
+                document.getElementById("partySearch");
+
+            const noResults =
+                document.getElementById("noResults");
+
+            const partyCount =
+                document.getElementById("partyCount");
+
+            const loadError =
+                document.getElementById("loadError");
+
+            // Check whether database exists
+            if (
+                typeof politicalParties === "undefined" ||
+                !Array.isArray(politicalParties)
+            ) {
+                partyCount.textContent = "Database unavailable";
+
+                loadError.innerHTML =
+                    '<p class="error-message">' +
+                    'Unable to load parties-data.js. ' +
+                    'Check the filename and folder location.' +
+                    '</p>';
+
+                return;
+            }
+
+            // Validate party records
+            const validParties = politicalParties.filter(party =>
+                party &&
+                typeof party.name === "string" &&
+                typeof party.abbreviation === "string"
+            );
+
+            function displayParties(search = "") {
+
+                container.innerHTML = "";
+
+                const filteredParties = validParties.filter(party => {
+
+                    const name = party.name.toLowerCase();
+                    const abbreviation =
+                        party.abbreviation.toLowerCase();
+
+                    return name.includes(search) ||
+                           abbreviation.includes(search);
+                });
+
+                filteredParties.forEach(party => {
+
+                    const card = document.createElement("div");
+                    card.className = "party-card";
+
+                    const name = document.createElement("h2");
+                    name.textContent = party.name;
+
+                    const abbreviation = document.createElement("h3");
+                    abbreviation.textContent = party.abbreviation;
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        party.status || "Political party information";
+
+                    card.appendChild(name);
+                    card.appendChild(abbreviation);
+                    card.appendChild(description);
+
+                    container.appendChild(card);
+                });
+
+                partyCount.textContent =
+                    "Showing " + filteredParties.length +
+                    " of " + validParties.length +
+                    " political parties";
+
+                noResults.style.display =
+                    filteredParties.length === 0 ? "block" : "none";
+            }
+
+            // Display all parties initially
+            displayParties();
+
+            // Search parties
+            searchInput.addEventListener("input", function () {
+
+                const searchValue =
+                    this.value.toLowerCase().trim();
+
+                displayParties(searchValue);
+            });
+
+        });
+    </script>
 
 </body>
-
 </html>

@@ -1,208 +1,759 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uchaguzi Kenya | National Election Centre</title>
 
-    <title>Uchaguzi Kenya | Kenya Elections</title>
+<style>
+:root {
+  --green: #006b3f;
+  --dark: #17231d;
+  --red: #ce1126;
+  --bg: #f7f8fa;
+  --border: #e5e8eb;
+  --muted: #66716b;
+}
 
-    <link rel="stylesheet" href="style.css">
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #202124;
+  line-height: 1.5;
+}
+
+a { text-decoration: none; color: inherit; }
+
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-inner {
+  max-width: 1350px;
+  margin: auto;
+  padding: 17px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--green);
+  font-size: 21px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.logo span { color: var(--red); }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 23px;
+}
+
+nav a {
+  font-size: 14px;
+  color: #414b45;
+}
+
+nav a:hover { color: var(--green); }
+
+.flag-line {
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    #000 0 33%,
+    var(--red) 33% 66%,
+    #fff 66% 100%
+  );
+}
+
+main {
+  max-width: 1350px;
+  margin: auto;
+  padding: 30px 25px;
+}
+
+.hero {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 42px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 13px;
+}
+
+.subtitle {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.search-box {
+  display: flex;
+  max-width: 720px;
+  margin-top: 25px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #cbd2cd;
+  border-radius: 7px 0 0 7px;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--green);
+}
+
+.search-box button,
+.primary-button {
+  background: var(--green);
+  color: white;
+  border: 0;
+  padding: 14px 22px;
+  cursor: pointer;
+  border-radius: 0 7px 7px 0;
+  font-size: 14px;
+}
+
+.section { margin-top: 35px; }
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.section-heading h2 { font-size: 21px; }
+
+.section-heading a {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 23px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  font-size: 27px;
+  margin-top: 8px;
+  color: var(--green);
+}
+
+.stat-card small {
+  color: #7b847e;
+  font-size: 12px;
+}
+
+.positions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.position-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+  transition: .2s;
+}
+
+.position-card:hover {
+  border-color: var(--green);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 18px #0000000c;
+}
+
+.position-card .number {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.position-card h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.position-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.arrow {
+  display: block;
+  color: var(--green);
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.map-panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 27px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.map-panel p {
+  color: var(--muted);
+  max-width: 650px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.primary-button {
+  display: inline-block;
+  border-radius: 7px;
+}
+
+.polling-panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 23px;
+}
+
+.polling-panel > p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.polling-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.polling-filters input,
+.polling-filters select {
+  flex: 1;
+  min-width: 180px;
+  padding: 13px;
+  border: 1px solid #d4d9d5;
+  border-radius: 7px;
+  font-size: 14px;
+  background: white;
+}
+
+#pollingCount {
+  color: var(--green);
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: #f2f6f3;
+  color: #263a2e;
+}
+
+tr:hover { background: #f7faf8; }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.info-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.info-card h3 { margin-bottom: 8px; }
+
+.info-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.info-card a {
+  color: var(--green);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+footer {
+  margin-top: 45px;
+  background: var(--dark);
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer p { color: #c8d2cb; }
+
+@media(max-width: 850px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .positions { grid-template-columns: repeat(2, 1fr); }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media(max-width: 550px) {
+  main { padding: 20px 13px; }
+  .hero { padding: 25px 18px; }
+  h1 { font-size: 27px; }
+  .positions, .info-grid { grid-template-columns: 1fr; }
+  .search-box button { padding: 12px; }
+  nav { gap: 12px; }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="index.html">🇰🇪 UCHAGUZI<span> KENYA</span></a>
 
-        <h2>UCHAGUZI KENYA</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="results.html">Results</a>
+      <a href="map.html">Election Map</a>
+      <a href="parties.html">Parties</a>
+      <a href="county.html">Counties</a>
+      <a href="#polling">Polling Stations</a>
+    </nav>
+  </div>
+</header>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="#elections">Elections</a>
-            <a href="parties.html">Political Parties</a>
-            <a href="#counties">Counties</a>
-            <a href="#news">News</a>
-        </nav>
+<div class="flag-line"></div>
 
-    </header>
+<main>
 
+<section class="hero">
+  <div class="eyebrow">KENYA NATIONAL ELECTION INFORMATION CENTRE</div>
 
-    <!-- HERO SECTION -->
+  <h1>Kenya Elections</h1>
 
-    <section class="hero">
+  <p class="subtitle">
+    Explore Kenya's elections, candidates, political parties and
+    results. Discover election information across all 47 counties,
+    290 constituencies and their wards.
+  </p>
 
-        <h1>Kenya's Elections</h1>
+  <div class="search-box">
+    <input id="searchInput"
+      type="text"
+      placeholder="Search candidates, parties, counties or constituencies...">
+    <button onclick="searchSite()">Search</button>
+  </div>
+</section>
 
-        <p>Your Voice. Your Future.</p>
+<section class="section">
+  <div class="section-heading">
+    <h2>Kenya Election Overview</h2>
+    <span>National statistics</span>
+  </div>
 
-    </section>
+  <div class="stats">
+    <div class="stat-card">
+      <p>Counties</p>
+      <h2>47</h2>
+      <small>Kenya administrative counties</small>
+    </div>
 
+    <div class="stat-card">
+      <p>Constituencies</p>
+      <h2>290</h2>
+      <small>National Assembly constituencies</small>
+    </div>
 
-    <!-- ELECTIVE POSITIONS -->
+    <div class="stat-card">
+      <p>Polling Stations</p>
+      <h2 id="totalStations">Loading...</h2>
+      <small>From available station database</small>
+    </div>
 
-    <section id="elections">
+    <div class="stat-card">
+      <p>Registered Voters</p>
+      <h2 id="totalVoters">Loading...</h2>
+      <small>2022 election database</small>
+    </div>
+  </div>
+</section>
 
-        <h1>Elective Positions in Kenya</h1>
+<section class="section">
+  <div class="section-heading">
+    <h2>Election Results</h2>
+    <a href="results.html">View election results →</a>
+  </div>
 
-        <p>Explore the six elective positions in Kenya.</p>
+  <div class="map-panel">
+    <div>
+      <h3>Explore Kenya election results</h3>
+      <p>
+        Follow candidates, political parties and election results
+        across presidential, gubernatorial, parliamentary and
+        county assembly elections.
+      </p>
+    </div>
 
-        <div class="positions-container">
+    <a class="primary-button" href="results.html">Explore Results</a>
+  </div>
+</section>
 
-            <div class="position-card">
-                <h2>President</h2>
-                <p>National leadership of the Republic of Kenya.</p>
-            </div>
+<section class="section">
+  <div class="section-heading">
+    <h2>Explore Elective Positions</h2>
+    <a href="results.html">All results →</a>
+  </div>
 
-            <div class="position-card">
-                <h2>Governor</h2>
-                <p>Leadership of the 47 county governments.</p>
-            </div>
+  <div class="positions">
+    <a class="position-card" href="position.html?position=President">
+      <div class="number">NATIONAL ELECTION</div>
+      <h3>President</h3>
+      <p>Presidential candidates and national results.</p>
+      <span class="arrow">Explore election →</span>
+    </a>
 
-            <div class="position-card">
-                <h2>Senator</h2>
-                <p>Representation of county interests in the Senate.</p>
-            </div>
+    <a class="position-card" href="position.html?position=Governor">
+      <div class="number">COUNTY ELECTION</div>
+      <h3>Governor</h3>
+      <p>County gubernatorial candidates and results.</p>
+      <span class="arrow">Explore election →</span>
+    </a>
 
-            <div class="position-card">
-                <h2>Woman Representative</h2>
-                <p>Representation of women in the National Assembly.</p>
-            </div>
+    <a class="position-card" href="position.html?position=Senator">
+      <div class="number">COUNTY REPRESENTATION</div>
+      <h3>Senator</h3>
+      <p>Senatorial candidates and election results.</p>
+      <span class="arrow">Explore election →</span>
+    </a>
 
-            <div class="position-card">
-                <h2>Member of Parliament</h2>
-                <p>Representation of constituencies in Parliament.</p>
-            </div>
+    <a class="position-card" href="position.html?position=Woman Representative">
+      <div class="number">COUNTY REPRESENTATION</div>
+      <h3>Woman Representative</h3>
+      <p>Women's representation in the National Assembly.</p>
+      <span class="arrow">Explore election →</span>
+    </a>
 
-            <div class="position-card">
-                <h2>Member of County Assembly (MCA)</h2>
-                <p>Representation of wards in County Assemblies.</p>
-            </div>
+    <a class="position-card" href="position.html?position=Member of Parliament">
+      <div class="number">CONSTITUENCY ELECTION</div>
+      <h3>Member of Parliament</h3>
+      <p>National Assembly constituency elections.</p>
+      <span class="arrow">Explore election →</span>
+    </a>
 
-        </div>
+    <a class="position-card" href="position.html?position=MCA">
+      <div class="number">WARD ELECTION</div>
+      <h3>Member of County Assembly</h3>
+      <p>Ward-level county assembly elections.</p>
+      <span class="arrow">Explore election →</span>
+    </a>
+  </div>
+</section>
 
-    </section>
+<section class="section">
+  <div class="section-heading">
+    <h2>Interactive Election Map</h2>
+    <a href="map.html">Explore map →</a>
+  </div>
 
+  <div class="map-panel">
+    <div>
+      <h3>Explore all 47 counties of Kenya</h3>
+      <p>
+        Navigate from counties to constituencies, wards and
+        polling stations. Discover geographical election data.
+      </p>
+    </div>
 
-    <!-- POLITICAL PARTIES -->
+    <a href="map.html" class="primary-button">Open Election Map</a>
+  </div>
+</section>
 
-    <section id="parties">
+<section class="section" id="polling">
+  <div class="section-heading">
+    <h2>Polling Stations in Kenya</h2>
+    <a href="map.html">Explore on map →</a>
+  </div>
 
-        <h1>Political Parties</h1>
+  <div class="polling-panel">
+    <p>Search polling stations using their name, registration centre or code.</p>
 
-        <p>
-            Explore political parties registered in Kenya.
-        </p>
+    <div class="polling-filters">
+      <input id="pollingSearch"
+        type="text"
+        placeholder="Search polling station...">
 
-        <a href="parties.html" class="main-button">
-            Explore Political Parties
-        </a>
+      <select id="countyFilter">
+        <option value="">All Counties</option>
+      </select>
+    </div>
 
-    </section>
+    <p id="pollingCount">Loading polling stations...</p>
 
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Polling Station</th>
+            <th>Registration Centre</th>
+            <th>County</th>
+            <th>Constituency</th>
+            <th>Ward</th>
+            <th>Voters</th>
+          </tr>
+        </thead>
 
-    <!-- COUNTIES -->
+        <tbody id="pollingBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-    <section id="counties">
+<section class="section">
+  <div class="section-heading">
+    <h2>Explore Election Information</h2>
+  </div>
 
-        <h1>Kenya's 47 Counties</h1>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Political Parties</h3>
+      <p>
+        Discover registered political parties, their symbols
+        and candidates.
+      </p>
+      <a href="parties.html">Explore political parties →</a>
+    </div>
 
-        <p>Select a county to explore its information.</p>
+    <div class="info-card">
+      <h3>Counties and Constituencies</h3>
+      <p>
+        Explore the 47 counties, constituencies and
+        county-level elective positions.
+      </p>
+      <a href="county.html">Explore counties →</a>
+    </div>
+  </div>
+</section>
 
-        <input
-            type="text"
-            id="countySearch"
-            placeholder="Search for a county..."
-        >
+</main>
 
-        <div class="counties-container">
+<footer>
+  <strong>🇰🇪 UCHAGUZI KENYA</strong>
+  <p>Your Vote. Your Voice. Your Future.</p>
+  <p>Independent election information platform.</p>
+  <p>Not affiliated with IEBC or any political party.</p>
+  <p>Verify official election information with the relevant authorities.</p>
+</footer>
 
-            <div class="county-card">Mombasa</div>
-            <div class="county-card">Kwale</div>
-            <div class="county-card">Kilifi</div>
-            <div class="county-card">Tana River</div>
-            <div class="county-card">Lamu</div>
-            <div class="county-card">Taita Taveta</div>
-            <div class="county-card">Garissa</div>
-            <div class="county-card">Wajir</div>
-            <div class="county-card">Mandera</div>
-            <div class="county-card">Marsabit</div>
-            <div class="county-card">Isiolo</div>
-            <div class="county-card">Meru</div>
-            <div class="county-card">Tharaka Nithi</div>
-            <div class="county-card">Embu</div>
-            <div class="county-card">Kitui</div>
-            <div class="county-card">Machakos</div>
-            <div class="county-card">Makueni</div>
-            <div class="county-card">Nyandarua</div>
-            <div class="county-card">Nyeri</div>
-            <div class="county-card">Kirinyaga</div>
-            <div class="county-card">Murang'a</div>
-            <div class="county-card">Kiambu</div>
-            <div class="county-card">Turkana</div>
-            <div class="county-card">West Pokot</div>
-            <div class="county-card">Samburu</div>
-            <div class="county-card">Trans Nzoia</div>
-            <div class="county-card">Uasin Gishu</div>
-            <div class="county-card">Elgeyo Marakwet</div>
-            <div class="county-card">Nandi</div>
-            <div class="county-card">Baringo</div>
-            <div class="county-card">Laikipia</div>
-            <div class="county-card">Nakuru</div>
-            <div class="county-card">Narok</div>
-            <div class="county-card">Kajiado</div>
-            <div class="county-card">Kericho</div>
-            <div class="county-card">Bomet</div>
-            <div class="county-card">Kakamega</div>
-            <div class="county-card">Vihiga</div>
-            <div class="county-card">Bungoma</div>
-            <div class="county-card">Busia</div>
-            <div class="county-card">Siaya</div>
-            <div class="county-card">Kisumu</div>
-            <div class="county-card">Homa Bay</div>
-            <div class="county-card">Migori</div>
-            <div class="county-card">Kisii</div>
-            <div class="county-card">Nyamira</div>
-            <div class="county-card">Nairobi</div>
+<script>
+function searchSite() {
+  const value = document.getElementById("searchInput").value.trim();
 
-        </div>
+  if (!value) {
+    alert("Please enter something to search.");
+    return;
+  }
 
-    </section>
+  window.location.href = "search.html?q=" + encodeURIComponent(value);
+}
 
+document.getElementById("searchInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") searchSite();
+});
 
-    <!-- NEWS -->
+let allStations = [];
 
-    <section id="news">
+const countyNames = {
+  1:"Mombasa", 2:"Kwale", 3:"Kilifi", 4:"Tana River",
+  5:"Lamu", 6:"Taita Taveta", 7:"Garissa", 8:"Wajir",
+  9:"Mandera", 10:"Marsabit", 11:"Isiolo", 12:"Meru",
+  13:"Tharaka Nithi", 14:"Embu", 15:"Kitui", 16:"Machakos",
+  17:"Makueni", 18:"Nyandarua", 19:"Nyeri", 20:"Kirinyaga",
+  21:"Murang'a", 22:"Kiambu", 23:"Turkana", 24:"West Pokot",
+  25:"Samburu", 26:"Trans Nzoia", 27:"Uasin Gishu",
+  28:"Elgeyo Marakwet", 29:"Nandi", 30:"Baringo",
+  31:"Laikipia", 32:"Nakuru", 33:"Narok", 34:"Kajiado",
+  35:"Kericho", 36:"Bomet", 37:"Kakamega", 38:"Vihiga",
+  39:"Bungoma", 40:"Busia", 41:"Siaya", 42:"Kisumu",
+  43:"Homa Bay", 44:"Migori", 45:"Kisii",
+  46:"Nyamira", 47:"Nairobi"
+};
 
-        <h1>Election News and Updates</h1>
+fetch("stations.json")
+  .then(response => {
+    if (!response.ok) throw new Error("Stations file not found");
+    return response.json();
+  })
+  .then(data => {
+    allStations = data;
 
-        <p>
-            Stay informed about Kenyan elections, electoral developments,
-            civic education and political developments.
-        </p>
+    document.getElementById("totalStations").textContent =
+      allStations.length.toLocaleString();
 
-    </section>
+    const voters = allStations.reduce(
+      (sum, station) =>
+        sum + (Number(station.registered_voters_2022) || 0), 0
+    );
 
+    document.getElementById("totalVoters").textContent =
+      voters.toLocaleString();
 
-    <!-- FOOTER -->
+    const counties = [...new Set(
+      allStations.map(station => station.county_code)
+    )].sort((a,b) => Number(a)-Number(b));
 
-    <footer>
+    const select = document.getElementById("countyFilter");
 
-        <h2>UCHAGUZI KENYA</h2>
+    counties.forEach(code => {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = countyNames[Number(code)] || "County " + code;
+      select.appendChild(option);
+    });
 
-        <p>Your Vote. Your Voice. Your Future.</p>
+    renderPolling(allStations);
+  })
+  .catch(error => {
+    document.getElementById("totalStations").textContent = "Unavailable";
+    document.getElementById("totalVoters").textContent = "Unavailable";
+    document.getElementById("pollingCount").textContent =
+      "Could not load stations.json. Check that it exists beside index.html.";
+    console.error(error);
+  });
 
-        <p>
-            An independent civic information platform.
-            Not affiliated with IEBC or any political party.
-        </p>
+function renderPolling(list) {
+  const voters = list.reduce(
+    (sum, station) =>
+      sum + (Number(station.registered_voters_2022) || 0), 0
+  );
 
-        <p>&copy; 2026 Uchaguzi Kenya. All rights reserved.</p>
+  document.getElementById("pollingCount").textContent =
+    `Showing ${Math.min(list.length,500).toLocaleString()} of ${list.length.toLocaleString()} stations | Voters: ${voters.toLocaleString()}`;
 
-    </footer>
+  document.getElementById("pollingBody").innerHTML =
+    list.slice(0,500).map(station => {
+      const cell = value => String(value ?? "")
+        .replace(/[&<>"']/g, char => ({
+          "&":"&amp;",
+          "<":"&lt;",
+          ">":"&gt;",
+          '"':"&quot;",
+          "'":"&#39;"
+        })[char]);
 
+      return `
+        <tr>
+          <td>${cell(station.polling_station_code)}</td>
+          <td>${cell(station.name)}</td>
+          <td>${cell(station.reg_centre_name)}</td>
+          <td>${cell(countyNames[Number(station.county_code)] || station.county_code)}</td>
+          <td>${cell(station.constituency_code)}</td>
+          <td>${cell(station.ward_code)}</td>
+          <td>${(Number(station.registered_voters_2022)||0).toLocaleString()}</td>
+        </tr>
+      `;
+    }).join("");
+}
 
-    <script src="script.js"></script>
+function filterPolling() {
+  const query = document.getElementById("pollingSearch")
+    .value.toLowerCase().trim();
+
+  const county = document.getElementById("countyFilter").value;
+
+  const filtered = allStations.filter(station => {
+    const searchable = [
+      station.name,
+      station.polling_station_code,
+      station.reg_centre_name,
+      station.ward_code,
+      station.constituency_code
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(query) &&
+      (!county || String(station.county_code) === county);
+  });
+
+  renderPolling(filtered);
+}
+
+document.getElementById("pollingSearch")
+  .addEventListener("input", filterPolling);
+
+document.getElementById("countyFilter")
+  .addEventListener("change", filterPolling);
+</script>
 
 </body>
-
 </html>
